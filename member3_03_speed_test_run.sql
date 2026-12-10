@@ -1,0 +1,17 @@
+USE PerformanceGarageDB;
+GO
+CREATE TABLE SPEED_TEST_RUN (
+    TestID INT IDENTITY(1,1) PRIMARY KEY,
+    ProjectID INT NOT NULL,
+    EngineerID INT NOT NULL,
+    TestType NVARCHAR(30) NOT NULL,
+    TestDate DATE NOT NULL DEFAULT CAST(SYSDATETIME() AS DATE),
+    Horsepower INT,
+    TopSpeedKmh DECIMAL(6,2),
+    TorqueNm INT,
+    SafetyCheckPassed BIT NOT NULL DEFAULT 0,
+    Notes NVARCHAR(MAX),
+    CONSTRAINT FK_SpeedTest_Project FOREIGN KEY (ProjectID) REFERENCES UPGRADE_PROJECT(ProjectID),
+    CONSTRAINT FK_SpeedTest_Engineer FOREIGN KEY (EngineerID) REFERENCES USER_ACCOUNT(UserID)
+);
+GO
