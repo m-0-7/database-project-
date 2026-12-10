@@ -1,0 +1,15 @@
+USE PerformanceGarageDB;
+GO
+CREATE TABLE INSTALLED_PART (
+    InstallID INT IDENTITY(1,1) PRIMARY KEY,
+    StageID INT NOT NULL,
+    PartID INT NOT NULL,
+    QuantityUsed INT NOT NULL CHECK (QuantityUsed > 0),
+    HoursSpent DECIMAL(6,2) NOT NULL DEFAULT 0 CHECK (HoursSpent >= 0),
+    InstallationDate DATE NOT NULL DEFAULT CAST(SYSDATETIME() AS DATE),
+    UnitPriceAtInstall DECIMAL(12,2) NOT NULL CHECK (UnitPriceAtInstall >= 0),
+    CONSTRAINT UQ_Stage_Part UNIQUE (StageID, PartID),
+    CONSTRAINT FK_InstalledPart_Stage FOREIGN KEY (StageID) REFERENCES PROJECT_STAGE(StageID),
+    CONSTRAINT FK_InstalledPart_Part FOREIGN KEY (PartID) REFERENCES CAR_PART(PartID)
+);
+GO
